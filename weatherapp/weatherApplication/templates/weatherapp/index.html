@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+                <h1>Weather Application</h1>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="city" placeholder="Enter city name">
+                <button class="btn" type="submit">Get Weather</button>
+            </form>
+
+            <div class="weather">
+                <div class="left">
+                    <h2 class="temperature">{{ temperature }}&#176; °C</h2>
+                    <p class="humidity">Humidity: {{ humidity }}%</p>
+                    <h3 class="city">{{ city }}</h3>
+                </div>
+                <div class="right">
+                    <div class="icon">
+                        <p>
+                            <img src="http://openweathermap.org/img/w/{{icon}}.png" width="100px">
+                        </p>
+                    </div>
+                    <div class="condition">
+                        <p>Description: {{ description }}</p>   
+                        <h3>{{ day }}</h3>
+
+                    </div>
+                </div>
+            </div>
+
+    </div>
+    
+    {% if exception_ocurred %}
+    <script>
+        window.onload=function(){
+            alert("{{ city }} is not a valid city name. Please enter a valid city name.");
+        }
+    </script>
+    {% endif %}
+<script async src="https://cse.google.com/cse.js?cx=143491c8489b74fd8">
+</script>
+<div class="gcse-search"></div>
+</body>
+</html>
