@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-gtfw7x@ecyq=_s)0u94v^86sk^+x@ju0!vuyhb!&j+qjqgd50@
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [weather-wehm.onrender.com]
 
 
 # Application definition
@@ -129,3 +129,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+from dotenv import load_dotenv
+load_dotenv()
+
